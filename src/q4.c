@@ -26,13 +26,16 @@ void write_string(char* str) {
     write(STDOUT_FILENO, str, strlen(str));
 }
 
+/* Display the prompt with the exit status or signal number */
 void display_prompt(int status) {
     char prompt_buffer[MAX_COMMAND_LENGTH];
     if (WIFEXITED(status)) {
         snprintf(prompt_buffer, sizeof(prompt_buffer), EXIT_PROMPT_FORMAT, WEXITSTATUS(status));
-    } else if (WIFSIGNALED(status)) {
+    }
+    else if (WIFSIGNALED(status)) {
         snprintf(prompt_buffer, sizeof(prompt_buffer), SIGNAL_PROMPT_FORMAT, WTERMSIG(status));
-    } else {
+    }
+    else {
         snprintf(prompt_buffer, sizeof(prompt_buffer), "%s", PROMPT);
     }
     write_string(prompt_buffer);
@@ -40,7 +43,7 @@ void display_prompt(int status) {
 
 /* Read a command from stdin into the provided buffer */
 ssize_t read_command(char* buffer) {
-    ssize_t bytes_read = read(STDIN_FILENO, buffer, MAX_COMMAND_LENGTH - 1); // -1: room for '\0'
+    ssize_t bytes_read = read(STDIN_FILENO, buffer, MAX_COMMAND_LENGTH);
     if (bytes_read == ERROR) {
         perror("read");
         exit(EXIT_FAILURE);
@@ -76,6 +79,7 @@ void execute_command(char* command, int* status) {
     }
 }
 
+/* Check if the command is the exit command */
 bool is_exit_command(char* command) {
     return strcmp(command, EXIT_COMMAND) == SUCCESS;
 }
@@ -86,7 +90,7 @@ int main() {
     char buffer[MAX_COMMAND_LENGTH];
     int status;
 
-    write_string(PROMPT); // No command has run yet: plain prompt, no status
+    write_string(PROMPT);
     while (true) {
         if (read_command(buffer) == READ_EOF) {
             write_string(NEWLINE);

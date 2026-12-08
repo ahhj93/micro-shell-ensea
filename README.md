@@ -77,3 +77,15 @@ enseash [exit:0] % false
 enseash [exit:1] % cat (killed from another terminal)
 enseash [sign:15] %
 ```
+
+## Question 5 - Elapsed time in the prompt
+
+`q5.c` adds the elapsed time in milliseconds to the prompt.
+
+We use `clock_gettime` with `CLOCK_MONOTONIC` to get the time before and after the command execution. The difference is converted to milliseconds.
+
+```bash
+enseash % date
+Tue Dec  8 11:07:05 CET 2026
+enseash [exit:0|29 ms] % 
+```

@@ -61,6 +61,7 @@ void execute_command(char* command) {
     }
 }
 
+/* Check if the command is the exit command */
 bool is_exit_command(char* command) {
     return strcmp(command, EXIT_COMMAND) == SUCCESS;
 }
