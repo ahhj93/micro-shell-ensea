@@ -102,3 +102,24 @@ enseash % echo Hello world
 Hello world
 enseash [exit:0|20 ms] % 
 ```
+
+## Contributors
+
+<table>
+  <tr>
+    <td align="center" width="20%">
+      <a href="https://github.com/Ahhj93"><img src="https://images.weserv.nl/?url=github.com/Ahhj93.png&amp;w=160&amp;h=160&amp;fit=cover&amp;mask=circle" width="80" alt=""><br><b>Bryan-Sowanna ING</b></a><br>
+      <sub>@Ahhj93</sub>
+    </td>
+    <td align="center" width="20%">
+      <a href="https://github.com/TritonKylian"><img src="https://images.weserv.nl/?url=github.com/TritonKylian.png&amp;w=160&amp;h=160&amp;fit=cover&amp;mask=circle" width="80" alt=""><br><b>Kylian TRITON</b></a><br>
+      <sub>@TritonKylian</sub>
+    </td>
+  </tr>
+</table>
+
+## License
+
+The source code is released under the [MIT License](LICENSE).
+
+The lab instructions [`docs/EnseaSH.pdf`](docs/EnseaSH.pdf) ("TP de Synthèse - Ensea in the Shell", C. BARÈS and N. PAPAZOGLOU, ENSEA) are **not** covered by this license: all rights reserved by their authors and ENSEA.
