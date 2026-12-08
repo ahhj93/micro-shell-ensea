@@ -15,7 +15,7 @@ make clean    # removes the executables
 ./q1
 ```
 
-Compiler flags: `-Wall -Wextra -g` (warnings and debug information).
+Compiler flags for `gcc`: `-Wall -Wextra -g` (warnings and debug information).
 
 ## Question 1 - Welcome message and prompt
 
