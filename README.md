@@ -58,7 +58,7 @@ Bye bye...
 $
 ```
 
-## Question 4 — Exit code or signal in the prompt
+## Question 4 - Exit code or signal in the prompt
 
 `q4.c` shows in the prompt how the previous command ended.
 
