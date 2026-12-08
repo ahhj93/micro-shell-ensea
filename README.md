@@ -89,3 +89,16 @@ enseash % date
 Tue Dec  8 11:07:05 CET 2026
 enseash [exit:0|29 ms] % 
 ```
+
+## Question 6 - Executing a complex command (with arguments)
+
+`q6.c` adds support for commands with arguments.
+
+- **Parsing** (`parse_arguments`): `strtok` splits the input buffer with spaces (`" "`) into a `NULL`-terminated `arguments` array (up to `MAX_ARGUMENTS` define as 64).
+- **Execution** (`execute_command`): `execlp` is replaced with `execvp(arguments[0], arguments)` so the child process receives its full argument list.
+
+```bash
+enseash % echo Hello world
+Hello world
+enseash [exit:0|20 ms] % 
+```
