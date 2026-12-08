@@ -20,7 +20,7 @@ void write_string(char* str) {
 
 /* Read a command from stdin into the provided buffer */
 void read_command(char* buffer) {
-    ssize_t bytes_read = read(STDIN_FILENO, buffer, MAX_COMMAND_LENGTH - 1);
+    ssize_t bytes_read = read(STDIN_FILENO, buffer, MAX_COMMAND_LENGTH);
     if (bytes_read == ERROR) {
         perror("read");
         exit(EXIT_FAILURE);
