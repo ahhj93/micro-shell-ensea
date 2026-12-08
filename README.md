@@ -19,7 +19,7 @@ Compiler flags for `gcc`: `-Wall -Wextra -g` (warnings and debug information).
 
 ## Question 1 - Welcome message and prompt
 
-`q1.c` prints the welcome message and then the `enseash % ` prompt, using `write`.
+[`q1.c`](src/q1.c) prints the welcome message and then the `enseash % ` prompt, using `write`.
 
 ```bash
 $ ./q1
@@ -30,7 +30,7 @@ enseash %
 
 ## Question 2 - REPL: read-eval-print loop
 
-`q2.c` adds the main loop.
+[`q2.c`](src/q2.c) adds the main loop.
 
 1. **Read** (`read_command`): `read` on standard input, then the string is terminated with `'\0'` and the `'\n'` is removed.
 2. **Execute** (`execute_command`):
@@ -47,7 +47,7 @@ enseash %
 
 ## Question 3 - Leaving with `exit` or ctrl+d
 
-`q3.c` lets the user leave the shell cleanly, with the message `Bye bye...`.
+[`q3.c`](src/q3.c) lets the user leave the shell cleanly, with the message `Bye bye...`.
 
 - **ctrl+d**: this is the end-of-file (EOF) character, which makes `read` return 0. The shell prints a newline and exits.
 - **`exit`**: `is_exit_command` compares the command with `strncmp`.
@@ -60,7 +60,7 @@ $
 
 ## Question 4 - Exit code or signal in the prompt
 
-`q4.c` shows in the prompt how the previous command ended.
+[`q4.c`](src/q4.c) shows in the prompt how the previous command ended.
 
 - `waitpid` now fills an integer `status` instead of `NULL`.
 - `display_prompt` decodes this status.
@@ -80,7 +80,7 @@ enseash [sign:15] %
 
 ## Question 5 - Elapsed time in the prompt
 
-`q5.c` adds the elapsed time in milliseconds to the prompt.
+[`q5.c`](src/q5.c) adds the elapsed time in milliseconds to the prompt.
 
 We use `clock_gettime` with `CLOCK_MONOTONIC` to get the time before and after the command execution. The difference is converted to milliseconds.
 
@@ -92,7 +92,7 @@ enseash [exit:0|29 ms] %
 
 ## Question 6 - Executing a complex command (with arguments)
 
-`q6.c` adds support for commands with arguments.
+[`q6.c`](src/q6.c) adds support for commands with arguments.
 
 - **Parsing** (`parse_arguments`): `strtok` splits the input buffer with spaces (`" "`) into a `NULL`-terminated `arguments` array (up to `MAX_ARGUMENTS` define as 64).
 - **Execution** (`execute_command`): `execlp` is replaced with `execvp(arguments[0], arguments)` so the child process receives its full argument list that we want to execute.
