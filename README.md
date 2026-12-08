@@ -44,3 +44,16 @@ enseash % date
 Tue Dec  8 09:27:00 CET 2026
 enseash %
 ```
+
+## Question 3 - Leaving with `exit` or ctrl+d
+
+`q3.c` lets the user leave the shell cleanly, with the message `Bye bye...`.
+
+- **ctrl+d**: this is the end-of-file (EOF) character, which makes `read` return 0. The shell prints a newline and exits.
+- **`exit`**: `is_exit_command` compares the command with `strncmp`.
+
+```
+enseash % exit
+Bye bye...
+$
+```
