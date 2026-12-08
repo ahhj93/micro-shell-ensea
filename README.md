@@ -27,3 +27,20 @@ Bienvenue dans le Shell ENSEA.
 Pour quitter, tapez 'exit'.
 enseash %
 ```
+
+## Question 2 - REPL: read-eval-print loop
+
+`q2.c` adds the main loop.
+
+1. **Read** (`read_command`): `read` on standard input, then the string is terminated with `'\0'` and the `'\n'` is removed.
+2. **Execute** (`execute_command`):
+   - `fork` creates a child process;
+   - the child replaces itself with the program using `execlp`. If `execlp` returns, it has failed: the child prints the error and ends with `exit`;
+   - the parent waits for this child with `waitpid`, so the child does not stay a zombie.
+3. **Back to the prompt.**
+
+```bash
+enseash % date
+Tue Dec  8 09:27:00 CET 2026
+enseash %
+```
