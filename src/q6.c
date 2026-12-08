@@ -102,6 +102,7 @@ void execute_command(char* arguments[], int* status, int* elapsed_time_ms) {
     }
 
     else if (pid == CHILD_PROCESS) {
+        // Change execlp to execvp to handle commands with a list of arguments
         execvp(arguments[0], arguments);
         perror("execvp"); // Only reached if exec failed
         exit(EXIT_FAILURE);
