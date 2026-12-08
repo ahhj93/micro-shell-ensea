@@ -57,3 +57,23 @@ enseash % exit
 Bye bye...
 $
 ```
+
+## Question 4 — Exit code or signal in the prompt
+
+`q4.c` shows in the prompt how the previous command ended.
+
+- `waitpid` now fills an integer `status` instead of `NULL`.
+- `display_prompt` decodes this status.
+
+We have two main cases:
+- The child exited normally: `WIFEXITED(status)` is true, and the exit code is `WEXITSTATUS(status)`.
+- The child was killed by a signal: `WIFSIGNALED(status)` is true, and the signal number is `WTERMSIG(status)`.
+
+The prompt is built with `snprintf`, then printed with `write_string`.
+
+```bash
+enseash % true
+enseash [exit:0] % false
+enseash [exit:1] % cat (killed from another terminal)
+enseash [sign:15] %
+```
