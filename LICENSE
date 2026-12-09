@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
---------------------------------------------------------------------------------
-
-Exception: docs/EnseaSH.pdf
-
-The MIT License above does NOT apply to the file docs/EnseaSH.pdf ("TP de
-Synthèse - Ensea in the Shell", by C. BARÈS and N. PAPAZOGLOU, ENSEA).
-That document remains the property of its authors and of ENSEA.
-All rights reserved. It is included in this repository for reference only and
-may not be copied, modified or redistributed without their permission.

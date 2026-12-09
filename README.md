@@ -122,4 +122,4 @@ enseash [exit:0|20 ms] %
 
 The source code is released under the [MIT License](LICENSE).
 
-The lab instructions [`docs/EnseaSH.pdf`](docs/EnseaSH.pdf) ("TP de Synthèse - Ensea in the Shell", C. BARÈS and N. PAPAZOGLOU, ENSEA) are **not** covered by this license: all rights reserved by their authors and ENSEA.
+The lab instructions [`docs/EnseaSH.pdf`](docs/EnseaSH.pdf) ("TP de Synthèse - Ensea in the Shell", C. BARÈS and N. PAPAZOGLOU, ENSEA) are **not** covered by this license: all rights reserved by their authors and ENSEA (see [docs/LICENSE](docs/LICENSE)).
