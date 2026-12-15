@@ -10,6 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build every question (warnings as errors)
-        working-directory: src
-        run: make FLAGS="-Wall -Wextra -Werror -g"
+      # Cross compilers and C libraries for i386 and arm64 (needed by -static)
+      - name: Install cross compilers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-i686-linux-gnu gcc-aarch64-linux-gnu libc6-dev-i386-cross libc6-dev-arm64-cross
+
+      - name: Build enseash
+        run: make release
