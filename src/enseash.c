@@ -10,6 +10,7 @@
 #include "q4.h"
 #include "q5.h"
 #include "q6.h"
+#include "q7.h"
 
 /** @brief Read, run and show the result of each command until `exit` or ctrl+d.
  *  @return `EXIT_SUCCESS`. */
@@ -18,6 +19,8 @@ int main() {
 
     char buffer[MAX_COMMAND_LENGTH];
     char* arguments[MAX_ARGUMENTS + 1]; // +1 for the NULL terminator
+    char* input_file;
+    char* output_file;
     int status;
     int elapsed_time_ms;
 
@@ -34,7 +37,13 @@ int main() {
             break;
         }
 
-        execute_command(arguments, &status, &elapsed_time_ms);
+        if (parse_redirections(arguments, &input_file, &output_file) == false) {
+            perror("Redirection error: missing file name");
+            write_string(PROMPT);
+            continue;
+        }
+
+        execute_command(arguments, input_file, output_file, &status, &elapsed_time_ms);
         display_prompt(status, elapsed_time_ms);
     }
 

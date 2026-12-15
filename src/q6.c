@@ -30,7 +30,7 @@ bool is_exit_command(char* command) {
     return strncmp(command, EXIT_COMMAND, sizeof(EXIT_COMMAND)) == SUCCESS;
 }
 
-void execute_command(char* arguments[], int* status, int* elapsed_time_ms) {
+void execute_command_old_q6(char* arguments[], int* status, int* elapsed_time_ms) {
     struct timespec start, stop;
     clock_gettime(CLOCK_MONOTONIC, &start);
     pid_t pid = fork();

@@ -18,10 +18,10 @@ int parse_arguments(char* buffer, char* arguments[]);
  *  @return `true` if it is `exit`. */
 bool is_exit_command(char* command);
 
-/** @brief Run a command with its arguments (`execvp`).
+/** @brief Old version (replaced in Q7): run a command with its arguments (`execvp`).
  *  @param arguments `NULL`-terminated argument array.
  *  @param status Filled with the status from `waitpid`.
  *  @param elapsed_time_ms Filled with the duration in ms. */
-void execute_command(char* arguments[], int* status, int* elapsed_time_ms);
+void execute_command_old_q6(char* arguments[], int* status, int* elapsed_time_ms);
 
 #endif
