@@ -113,6 +113,20 @@ Hello world
 enseash [exit:0|20 ms] % 
 ```
 
+
+## Question 7 - Redirections with `<` and `>`
+
+[`q7.c`](src/q7.c) adds support for input and output redirections.
+
+- **Parsing** (`parse_redirections`): The function identifies redirection operators `<` and `>` and extracts the corresponding file names.
+- **Execution** (`execute_command`): The child process redirects its stdin and/or stdout to the specified files.
+
+```bash
+enseash % ls > filetext.txt
+enseash [exit:0|15 ms] % wl -l < filetext.txt
+8
+```
+
 ## Contributors
 
 <table>
