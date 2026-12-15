@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep the lab instructions (all rights reserved) out of the release archives
+docs/EnseaSH.pdf export-ignore

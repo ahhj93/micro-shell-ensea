@@ -1,1 +1,9 @@
+# Editor
 .vscode/
+
+# Executables built by the Makefile (q1.c -> q1, ...)
+src/q[0-9]
+src/q[0-9][0-9]
+
+# Release binariess
+src/enseash-linux-*

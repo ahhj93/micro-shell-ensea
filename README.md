@@ -17,6 +17,16 @@ make clean    # removes the executables
 
 Compiler flags for `gcc`: `-Wall -Wextra -g` (warnings and debug information).
 
+### Release binaries
+
+`make release` builds the final version (`q6.c`) for three architectures, statically linked so they run on any Linux distribution:
+
+```sh
+make release  # enseash-linux-x86_64, enseash-linux-i386, enseash-linux-arm64
+```
+
+It needs the cross compilers (Debian/Ubuntu): `sudo apt install gcc-i686-linux-gnu gcc-aarch64-linux-gnu`.
+
 ## Question 1 - Welcome message and prompt
 
 [`q1.c`](src/q1.c) prints the welcome message and then the `enseash % ` prompt, using `write`.
