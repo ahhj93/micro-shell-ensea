@@ -18,6 +18,11 @@
  *  S_IRGRP: group can read, S_IROTH: others can read. */
 #define OUTPUT_FILE_MODE (S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH)
 
+/** @brief Remove the `<` and `>` redirections from the arguments.
+ *  @param arguments `NULL`-terminated argument array.
+ *  @param input_file Filled with the file after `<`, or `NULL`.
+ *  @param output_file Filled with the file after `>`, or `NULL`.
+ *  @return `false` if a redirection has no file name. */
 bool parse_redirections(char* arguments[], char** input_file, char** output_file) {
     *input_file = NULL;
     *output_file = NULL;
@@ -53,6 +58,10 @@ bool parse_redirections(char* arguments[], char** input_file, char** output_file
     return true;
 }
 
+/** @brief Replace a file descriptor with a file.
+ *  @param file_name File to open.
+ *  @param flags Flags for `open`.
+ *  @param target_fd `STDIN_FILENO` or `STDOUT_FILENO`. */
 void redirect(char* file_name, int flags, int target_fd) {
     // The mode (permissions) is only used when flags contain O_CREAT
     int fd = open(file_name, flags, OUTPUT_FILE_MODE);
@@ -68,6 +77,12 @@ void redirect(char* file_name, int flags, int target_fd) {
     close(fd);
 }
 
+/** @brief Run a command with its arguments and redirections.
+ *  @param arguments `NULL`-terminated argument array.
+ *  @param input_file File for stdin, or `NULL`.
+ *  @param output_file File for stdout, or `NULL`.
+ *  @param status Filled with the status from `waitpid`.
+ *  @param elapsed_time_ms Filled with the duration in ms. */
 void execute_command(char* arguments[], char* input_file, char* output_file,
         int* status, int* elapsed_time_ms) {
     struct timespec start, stop;

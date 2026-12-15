@@ -12,6 +12,8 @@
 #define EXIT_PROMPT_FORMAT_OLD "enseash [exit:%d] %% "    /**< Prompt after a normal exit. */
 #define SIGNAL_PROMPT_FORMAT_OLD "enseash [sign:%d] %% "  /**< Prompt after a signal. */
 
+/** @brief Old version (replaced in Q5): show the exit code or signal in the prompt.
+ *  @param status Status filled by `waitpid`. */
 void display_prompt_old(int status) {
     char prompt_buffer[MAX_COMMAND_LENGTH];
     if (WIFEXITED(status)) {
@@ -26,6 +28,9 @@ void display_prompt_old(int status) {
     write_string(prompt_buffer);
 }
 
+/** @brief Old version (replaced in Q5): run a command and get its status.
+ *  @param command Name of the program to run.
+ *  @param status Filled with the status from `waitpid`. */
 void execute_command_old_q4(char* command, int* status) {
     pid_t pid = fork();
 
