@@ -1,3 +1,6 @@
+/** @file q1.c
+ *  @brief Question 1 - Welcome message and prompt. */
+
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>

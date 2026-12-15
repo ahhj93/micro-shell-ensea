@@ -1,3 +1,6 @@
+/** @file q2.c
+ *  @brief Question 2 - REPL: read a command and execute it. */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>

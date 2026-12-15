@@ -1,3 +1,6 @@
+/** @file q4.c
+ *  @brief Question 4 - Exit code or signal in the prompt. */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -6,8 +9,8 @@
 #include "q4.h"
 
 /* "%%" prints a literal '%' with snprintf */
-#define EXIT_PROMPT_FORMAT_OLD "enseash [exit:%d] %% "
-#define SIGNAL_PROMPT_FORMAT_OLD "enseash [sign:%d] %% "
+#define EXIT_PROMPT_FORMAT_OLD "enseash [exit:%d] %% "    /**< Prompt after a normal exit. */
+#define SIGNAL_PROMPT_FORMAT_OLD "enseash [sign:%d] %% "  /**< Prompt after a signal. */
 
 void display_prompt_old(int status) {
     char prompt_buffer[MAX_COMMAND_LENGTH];

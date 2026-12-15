@@ -1,3 +1,6 @@
+/** @file q3.c
+ *  @brief Question 3 - Leaving with `exit` or ctrl+d. */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
