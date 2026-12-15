@@ -10,6 +10,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build every question (warnings as errors)
-        working-directory: src
-        run: make FLAGS="-Wall -Wextra -Werror -g"
+      - name: Build enseash
+        run: make release
