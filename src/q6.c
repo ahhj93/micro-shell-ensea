@@ -1,3 +1,6 @@
+/** @file q6.c
+ *  @brief Question 6 - Executing a complex command (with arguments). */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -7,7 +10,7 @@
 #include "q5.h"
 #include "q6.h"
 
-#define ARGUMENT_DELIMITERS " "
+#define ARGUMENT_DELIMITERS " "  /**< Characters that separate arguments. */
 
 int parse_arguments(char* buffer, char* arguments[]) {
     int argument_count = 0;

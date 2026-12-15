@@ -1,3 +1,6 @@
+/** @file q5.c
+ *  @brief Question 5 - Elapsed time in the prompt. */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -6,11 +9,11 @@
 #include "q5.h"
 
 /* "%%" prints a literal '%' with snprintf */
-#define EXIT_PROMPT_FORMAT "enseash [exit:%d|%d ms] %% "
-#define SIGNAL_PROMPT_FORMAT "enseash [sign:%d|%d ms] %% "
+#define EXIT_PROMPT_FORMAT "enseash [exit:%d|%d ms] %% "    /**< Prompt after a normal exit. */
+#define SIGNAL_PROMPT_FORMAT "enseash [sign:%d|%d ms] %% "  /**< Prompt after a signal. */
 
-#define MS_PER_SEC 1000
-#define NS_PER_MS 1000000
+#define MS_PER_SEC 1000                                     /**< Milliseconds in one second. */
+#define NS_PER_MS 1000000                                   /**< Nanoseconds in one millisecond. */
 
 void display_prompt(int status, int elapsed_time_ms) {
     char prompt_buffer[MAX_COMMAND_LENGTH];

@@ -1,3 +1,6 @@
+/** @file enseash.c
+ *  @brief ENSEA micro shell: main loop using the functions of each question. */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include "common.h"
@@ -8,6 +11,8 @@
 #include "q5.h"
 #include "q6.h"
 
+/** @brief Read, run and show the result of each command until `exit` or ctrl+d.
+ *  @return `EXIT_SUCCESS`. */
 int main() {
     write_string(WELCOME_MESSAGE);
 
